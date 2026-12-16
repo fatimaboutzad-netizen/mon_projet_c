@@ -3,7 +3,7 @@
 #include "operations.h"
 
 int main(void) {
-    int a, b;
+    int a=65, b=34;
 
     printf("Donner deux nombres: ");
     scanf("%d %d", &a, &b);
