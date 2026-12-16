@@ -1,12 +1,18 @@
-CC = gcc
-CFLAGS = -Wall -Wextra -Iinclude
-TARGET = programme
-SRC = src/main.c
 
-all: $(TARGET)
+#include <stdio.h>
+#include "operations.h"
 
-$(TARGET): $(SRC) include/operations.h
-	$(CC) $(CFLAGS) $(SRC) -o $(TARGET)
+int main(void) {
+    int a, b;
 
-clean:
-	rm -f $(TARGET) $(TARGET).exe
+    printf("Donner deux nombres: ");
+    scanf("%d %d", &a, &b);
+
+    printf("Addition = %d\n", addition(a, b));
+    printf("Soustraction = %d\n", soustraction(a, b));
+    printf("Multiplication = %d\n", multiplication(a, b));
+    printf("Division = %.2f\n", division(a, b));
+    printf("Puissance (%d ^ %d) = %d\n", a, b, puissance(a, b));
+
+    return 0;
+}
