@@ -1,37 +1,12 @@
-/**
- * @file main.c
- * @brief Programme principal demontrant l'utilisation des fonctions
- */
+CC = gcc
+CFLAGS = -Wall -Wextra -Iinclude
+TARGET = programme
+SRC = src/main.c
 
-#include <stdio.h>
-#include "operations.h"
+all: $(TARGET)
 
-int addition(int a, int b) {
-    return a + b;
-}
+$(TARGET): $(SRC) include/operations.h
+	$(CC) $(CFLAGS) $(SRC) -o $(TARGET)
 
-int soustraction(int a, int b) {
-    return a - b;
-}
-
-int multiplication(int a, int b) {
-    return a * b;
-}
-
-float division(int a, int b) {
-    if (b == 0) {
-        return 0;
-    }
-    return (float)a / b;
-}
-
-int main(void) {
-    int a = 10, b = 5;
-
-    printf("Addition : %d + %d = %d\n", a, b, addition(a, b));
-    printf("Soustraction : %d - %d = %d\n", a, b, soustraction(a, b));
-    printf("Multiplication : %d * %d = %d\n", a, b, multiplication(a, b));
-    printf("Division : %d / %d = %.2f\n", a, b, division(a, b));
-
-    return 0;
-}
+clean:
+	rm -f $(TARGET) $(TARGET).exe
